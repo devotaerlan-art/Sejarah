@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PSAT Sejarah – Kelas X 2025/2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fdf6ee;
+    --card: #ffffff;
+    --primary: #92400e;
+    --primary-dark: #78350f;
+    --primary-light: #fef3c7;
+    --accent: #b45309;
+    --accent2: #d97706;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warn: #d97706;
+    --text: #1c1917;
+    --muted: #78716c;
+    --border: #e7d5b8;
+    --radius: 18px;
+    --shadow: 0 4px 28px rgba(146,64,14,.10);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #92400e 0%, #78350f 45%, #1c1917 100%);
+    color: #fff;
+    padding: 22px 20px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 24px rgba(146,64,14,.45);
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 99px;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    margin-bottom: 8px;
+    color: #fde68a;
+  }
+  header h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1rem, 4vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: .3px;
+  }
+  header p { font-size: .78rem; opacity: .82; margin-top: 3px; }
+
+  /* ── Progress bar ── */
+  #prog-wrap {
+    background: rgba(255,255,255,.2);
+    border-radius: 99px;
+    height: 7px;
+    margin: 12px auto 0;
+    max-width: 380px;
+    overflow: hidden;
+  }
+  #prog-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #fbbf24, #16a34a);
+    border-radius: 99px;
+    transition: width .4s ease;
+    width: 0%;
+  }
+
+  /* ── Score strip ── */
+  #score-strip {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    font-size: .78rem;
+    font-weight: 700;
+    position: sticky;
+    top: 118px;
+    z-index: 99;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(146,64,14,.07);
+  }
+  .sstat { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .dot-b { background: var(--success); }
+  .dot-s { background: var(--danger); }
+  .dot-t { background: var(--primary); }
+
+  /* ── Topic divider ── */
+  .topic-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 16px;
+    padding: 0 2px;
+  }
+  .topic-divider hr { flex: 1; border: none; border-top: 2px dashed var(--border); }
+  .topic-label {
+    background: linear-gradient(135deg, #92400e, #1c1917);
+    color: #fde68a;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  /* ── Container ── */
+  main { max-width: 800px; margin: 0 auto; padding: 20px 14px; }
+
+  /* ── Question card ── */
+  .q-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 20px 18px 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--border);
+    transition: border-color .3s, box-shadow .3s;
+  }
+  .q-card.answered-correct { border-color: var(--success); box-shadow: 0 4px 20px rgba(22,163,74,.15); animation: correctPop .3s ease; }
+  .q-card.answered-wrong   { border-color: var(--danger);  box-shadow: 0 4px 20px rgba(220,38,38,.13); }
+
+  @keyframes correctPop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.013); }
+    100% { transform: scale(1); }
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .q-num {
+    font-size: .7rem;
+    font-weight: 800;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 3px 11px;
+    border-radius: 99px;
+    letter-spacing: .3px;
+  }
+  .q-badge { font-size: .66rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+  .badge-correct { background: #dcfce7; color: #14532d; }
+  .badge-wrong   { background: #fee2e2; color: #991b1b; }
+
+  .q-text {
+    font-size: clamp(.86rem, 2.2vw, .95rem);
+    font-weight: 500;
+    line-height: 1.7;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  /* ── Options ── */
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 10px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background .18s, border-color .18s, transform .1s;
+    font-size: .86rem;
+    line-height: 1.6;
+    background: #fff;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .opt:hover:not(.disabled) { background: var(--primary-light); border-color: var(--primary); }
+  .opt:active:not(.disabled) { transform: scale(.985); }
+  .opt.disabled { cursor: default; pointer-events: none; }
+  .opt.correct  { background: #dcfce7; border-color: var(--success); }
+  .opt.wrong    { background: #fee2e2; border-color: var(--danger);  }
+  .opt.neutral  { opacity: .5; }
+
+  .opt-letter {
+    flex-shrink: 0;
+    width: 25px; height: 25px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: .74rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .opt.correct .opt-letter { background: var(--success); color: #fff; }
+  .opt.wrong   .opt-letter { background: var(--danger);  color: #fff; }
+
+  /* ── Explanation ── */
+  .explanation { margin-top: 12px; border-radius: 12px; overflow: hidden; display: none; }
+  .exp-header {
+    font-size: .76rem; font-weight: 700; padding: 7px 13px;
+    letter-spacing: .2px; display: flex; align-items: center; gap: 6px;
+  }
+  .exp-correct-h { background: #bbf7d0; color: #14532d; }
+  .exp-wrong-h   { background: #fecaca; color: #7f1d1d; }
+  .exp-body {
+    background: #fffbf5;
+    padding: 10px 13px 12px;
+    font-size: .81rem;
+    line-height: 1.7;
+    color: #1c1917;
+    border: 1px solid #f0e0c8;
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+  }
+  .exp-opt { margin-top: 5px; padding: 6px 10px; border-radius: 8px; font-size: .79rem; line-height: 1.55; }
+  .exp-opt-correct { background: #dcfce7; }
+  .exp-opt-wrong   { background: #fff1f2; }
+
+  /* ── Result panel ── */
+  #result-panel {
+    display: none;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--border);
+    margin-bottom: 28px;
+  }
+  #result-panel h2 { font-family: 'Sora', sans-serif; font-size: 1.35rem; color: var(--primary); margin-bottom: 6px; }
+  #result-panel .big-score { font-family: 'Sora', sans-serif; font-size: 3.2rem; font-weight: 800; margin: 10px 0; }
+  .grade-A { color: var(--success); }
+  .grade-B { color: var(--primary); }
+  .grade-C { color: var(--warn); }
+  .grade-D { color: var(--danger); }
+  #result-panel p { font-size: .88rem; color: var(--muted); line-height: 1.75; }
+  #retry-btn {
+    margin-top: 18px;
+    background: linear-gradient(135deg, #92400e, #1c1917);
+    color: #fde68a;
+    border: none;
+    padding: 13px 32px;
+    border-radius: 99px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .2s, transform .1s;
+    box-shadow: 0 4px 16px rgba(146,64,14,.35);
+  }
+  #retry-btn:hover  { opacity: .9; }
+  #retry-btn:active { transform: scale(.97); }
+
+  /* ── Scroll to top ── */
+  #top-btn {
+    display: none;
+    position: fixed;
+    bottom: 20px; right: 16px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #92400e, #1c1917);
+    color: #fde68a;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(146,64,14,.4);
+    z-index: 201;
+    align-items: center;
+    justify-content: center;
+  }
+  #top-btn.show { display: flex; }
+
+  /* ── Intro card ── */
+  .intro-card {
+    background: linear-gradient(135deg, #fef3c7 0%, #fdf6ee 100%);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 18px 18px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  .intro-card h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--primary); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px; margin-bottom: 12px;
+  }
+  .intro-stat {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 12px; text-align: center;
+  }
+  .intro-stat .ist-icon { font-size: 1.35rem; }
+  .intro-stat .ist-val { font-family: 'Sora', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--primary); margin: 2px 0; }
+  .intro-stat .ist-lbl { font-size: .68rem; color: var(--muted); font-weight: 600; }
+  .intro-tips {
+    font-size: .8rem; color: var(--muted); line-height: 1.75;
+    border-top: 1px dashed var(--border); padding-top: 10px;
+  }
+  .intro-tips b { color: var(--primary-dark); }
+
+  /* ── Footer ── */
+  footer {
+    background: linear-gradient(135deg, #92400e 0%, #78350f 45%, #1c1917 100%);
+    color: #fde68a; text-align: center;
+    padding: 18px 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: .82rem; letter-spacing: .5px;
+  }
+  footer a { color: #fbbf24; text-decoration: none; font-weight: 700; }
+  footer strong { color: #fff; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">📜 PSAT 2025/2026</div>
+  <h1>Sejarah Indonesia – Kelas X SMA</h1>
+  <p>SMA Negeri 1 Kedungwaru · 40 Soal Pilihan Ganda · Kurikulum Merdeka</p>
+  <div id="prog-wrap"><div id="prog-bar"></div></div>
+</header>
+
+<div id="score-strip">
+  <div class="sstat"><div class="dot dot-b"></div><span id="cnt-benar">Benar: 0</span></div>
+  <div class="sstat"><div class="dot dot-s"></div><span id="cnt-salah">Salah: 0</span></div>
+  <div class="sstat"><div class="dot dot-t"></div><span id="cnt-total">Dijawab: 0/40</span></div>
+</div>
+
+<main id="quiz-main">
+  <div id="result-panel">
+    <h2>📜 Hasil PSAT Sejarah Kamu</h2>
+    <div id="big-score" class="big-score"></div>
+    <div id="grade-label" style="font-weight:800;font-size:1.1rem;margin-bottom:8px;font-family:'Sora',sans-serif;"></div>
+    <p id="result-desc"></p>
+    <button id="retry-btn" onclick="retryQuiz()">🔄 Ulangi Kuis</button>
+  </div>
+
+  <div class="intro-card">
+    <h2>📋 Petunjuk Pengerjaan</h2>
+    <div class="intro-grid">
+      <div class="intro-stat"><div class="ist-icon">📝</div><div class="ist-val">40</div><div class="ist-lbl">Jumlah Soal</div></div>
+      <div class="intro-stat"><div class="ist-icon">🏫</div><div class="ist-val">Kelas X</div><div class="ist-lbl">Jenjang</div></div>
+      <div class="intro-stat"><div class="ist-icon">⭐</div><div class="ist-val">6 Topik</div><div class="ist-lbl">Materi Tercakup</div></div>
+      <div class="intro-stat"><div class="ist-icon">🎯</div><div class="ist-val">PSAT</div><div class="ist-lbl">Jenis Penilaian</div></div>
+    </div>
+    <div class="intro-tips">
+      <b>Cara mengerjakan:</b> Klik salah satu pilihan jawaban (A–E). Jawaban dan penjelasan muncul otomatis setelah memilih.<br>
+      <b>Tips:</b> Waspadai pilihan yang tampak benar tapi salah konteks. Perhatikan kata kunci <i>"PALING tepat", "BUKAN", "KECUALI"</i>.
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+</main>
+
+<button id="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<footer>
+  ✨ Dibuat oleh <strong>Devota Erlan Sakur</strong> &nbsp;·&nbsp;
+  <a href="https://devoclick.online" target="_blank">devoclick.online</a>
+</footer>
+
+<script>
+// ─── Sound Effects ───
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function getAudioCtx() { if (!audioCtx) audioCtx = new AudioCtx(); return audioCtx; }
+function playCorrectSound() {
+  const ctx = getAudioCtx(), t = ctx.currentTime;
+  [523.25, 659.25, 783.99].forEach((freq, i) => {
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = 'sine'; osc.frequency.setValueAtTime(freq, t + i*.13);
+    gain.gain.setValueAtTime(0, t+i*.13); gain.gain.linearRampToValueAtTime(.35, t+i*.13+.02);
+    gain.gain.exponentialRampToValueAtTime(.001, t+i*.13+.35);
+    osc.start(t+i*.13); osc.stop(t+i*.13+.4);
+  });
+  const o2=ctx.createOscillator(),g2=ctx.createGain();
+  o2.connect(g2); g2.connect(ctx.destination); o2.type='triangle';
+  o2.frequency.setValueAtTime(1046.5,t+.28); g2.gain.setValueAtTime(.18,t+.28);
+  g2.gain.exponentialRampToValueAtTime(.001,t+.6); o2.start(t+.28); o2.stop(t+.65);
+}
+function playWrongSound() {
+  const ctx = getAudioCtx(), t = ctx.currentTime;
+  [329.63, 293.66, 261.63].forEach((freq, i) => {
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(freq, t+i*.15);
+    gain.gain.setValueAtTime(0,t+i*.15); gain.gain.linearRampToValueAtTime(.2,t+i*.15+.03);
+    gain.gain.exponentialRampToValueAtTime(.001,t+i*.15+.3);
+    osc.start(t+i*.15); osc.stop(t+i*.15+.35);
+  });
+  const n=ctx.createOscillator(),ng=ctx.createGain();
+  n.connect(ng); ng.connect(ctx.destination); n.type='square';
+  n.frequency.setValueAtTime(80,t); n.frequency.exponentialRampToValueAtTime(40,t+.2);
+  ng.gain.setValueAtTime(.25,t); ng.gain.exponentialRampToValueAtTime(.001,t+.25);
+  n.start(t); n.stop(t+.3);
+}
+
+// ─── Topics ───
+const topics = [
+  { label: "📚 Metode & Konsep Penelitian Sejarah", startAt: 0 },
+  { label: "🌏 Asal-Usul Nenek Moyang & Praaksara", startAt: 8 },
+  { label: "🔨 Teknologi & Budaya Praaksara", startAt: 16 },
+  { label: "🕌 Masuknya Hindu-Buddha ke Nusantara", startAt: 22 },
+  { label: "👑 Kerajaan Hindu-Buddha Nusantara", startAt: 30 },
+  { label: "⚔️ Kemunduran & Keruntuhan Kerajaan", startAt: 36 },
+];
+
+// ─── 40 Soal ─── ans: distribusi A=8, B=8, C=8, D=8, E=8
+const questions = [
+
+  // ══ TOPIK 1: Metode & Konsep Penelitian Sejarah (soal 1-8) ══
+
+  // Soal 1 — ans: 2 (C)
+  {
+    q: "Pernyataan yang PALING tepat mengenai sifat peristiwa sejarah sebagai 'einmalig' adalah...",
+    opts: [
+      "Peristiwa sejarah dapat terulang kembali dalam bentuk yang sama jika kondisinya serupa",
+      "Sejarah bersifat subjektif karena setiap orang memiliki versi cerita yang berbeda",
+      "Setiap peristiwa sejarah bersifat unik dan tidak dapat terulang persis sama karena terikat ruang dan waktu tertentu",
+      "Peristiwa sejarah selalu memiliki pola yang berulang sehingga bisa diprediksi di masa depan",
+      "Sifat einmalig hanya berlaku untuk peristiwa besar seperti perang, bukan peristiwa kecil"
+    ],
+    ans: 2,
+    exp: [
+      "Ini bertentangan dengan konsep einmalig; peristiwa sejarah justru tidak terulang persis sama.",
+      "Subjektivitas adalah masalah historiografi, bukan definisi sifat einmalig peristiwa sejarah.",
+      "BENAR. Einmalig (dari bahasa Jerman) berarti 'sekali saja'. Setiap peristiwa sejarah terjadi sekali dalam ruang dan waktu yang spesifik; bahkan jika ada peristiwa serupa, konteks, pelaku, dan dampaknya selalu berbeda.",
+      "Filsuf seperti Hegel memang melihat pola dalam sejarah, namun sifat einmalig menekankan keunikan setiap peristiwa, bukan pengulangan.",
+      "Einmalig berlaku untuk semua peristiwa sejarah tanpa memandang skala besar atau kecilnya."
+    ]
+  },
+
+  // Soal 2 — ans: 4 (E)
+  {
+    q: "Perhatikan langkah-langkah berikut: (1) Menulis karya sejarah, (2) Mencari sumber sejarah, (3) Menafsirkan fakta, (4) Menguji keaslian sumber. Urutan metode penelitian sejarah yang BENAR adalah...",
+    opts: [
+      "1 – 2 – 3 – 4",
+      "3 – 4 – 2 – 1",
+      "2 – 3 – 4 – 1",
+      "4 – 2 – 3 – 1",
+      "2 – 4 – 3 – 1"
+    ],
+    ans: 4,
+    exp: [
+      "Urutan ini dimulai dengan penulisan yang seharusnya langkah terakhir; salah.",
+      "Menafsirkan fakta tidak bisa dilakukan sebelum mencari sumber; urutan ini tidak logis.",
+      "Menafsirkan fakta (interpretasi) seharusnya dilakukan setelah verifikasi, bukan sebelum; urutan ini salah.",
+      "Menguji keaslian sumber (kritik) sebelum mencari sumber tidak mungkin dilakukan; urutan ini salah.",
+      "BENAR. Urutan metode penelitian sejarah: (2) Heuristik/mengumpulkan sumber → (4) Kritik/verifikasi sumber → (3) Interpretasi/penafsiran fakta → (1) Historiografi/penulisan sejarah."
+    ]
+  },
+
+  // Soal 3 — ans: 1 (B)
+  {
+    q: "Dalam tahap kritik sumber sejarah, seorang sejarawan menemukan prasasti kuno dan ingin memastikan bahwa prasasti tersebut bukan hasil pemalsuan. Jenis kritik yang dilakukan adalah...",
+    opts: [
+      "Kritik internal, karena menguji kebenaran isi dan informasi yang terkandung dalam prasasti",
+      "Kritik eksternal, karena menguji keaslian fisik prasasti meliputi bahan, usia, dan bentuk tulisan",
+      "Interpretasi, karena menafsirkan makna tulisan dalam prasasti tersebut",
+      "Heuristik, karena ini adalah proses menemukan dan mengumpulkan sumber sejarah",
+      "Historiografi, karena prasasti adalah bagian dari penulisan sejarah masa lampau"
+    ],
+    ans: 1,
+    exp: [
+      "Kritik internal menguji kebenaran ISI/informasi sumber (apakah isinya dapat dipercaya), bukan keaslian fisiknya.",
+      "BENAR. Kritik eksternal menguji keaslian FISIK sumber: apakah bahan sesuai zamannya, apakah tulisan/gaya sesuai periode yang diklaim, apakah ada tanda-tanda pemalsuan pada fisik artefak. Ini adalah langkah pertama sebelum kritik internal.",
+      "Interpretasi dilakukan setelah sumber diverifikasi, bukan bagian dari proses kritik sumber.",
+      "Heuristik adalah tahap mencari dan mengumpulkan sumber, bukan menguji keasliannya.",
+      "Historiografi adalah penulisan narasi sejarah, bukan pengujian sumber."
+    ]
+  },
+
+  // Soal 4 — ans: 3 (D)
+  {
+    q: "Buku 'The History of Java' karya Thomas Stamford Raffles dikategorikan sebagai historiografi kolonial karena...",
+    opts: [
+      "Ditulis dalam bahasa Inggris sehingga tidak bisa dipahami oleh masyarakat Jawa",
+      "Menggunakan sumber-sumber yang sebagian besar berasal dari cerita rakyat Jawa",
+      "Buku ini diterbitkan di London sehingga tidak tersebar di Indonesia",
+      "Ditulis dari sudut pandang Eropa-sentris yang menempatkan kepentingan dan perspektif kolonial Barat sebagai pusat narasi",
+      "Raffles tidak pernah benar-benar tinggal di Jawa sehingga pengetahuannya tidak akurat"
+    ],
+    ans: 3,
+    exp: [
+      "Bahasa penulisan bukan faktor penentu kategorisasi historiografi; banyak karya akademik ditulis dalam bahasa asing.",
+      "Penggunaan sumber cerita rakyat justru menunjukkan upaya Raffles memahami budaya lokal; ini bukan alasan kategori kolonial.",
+      "Tempat penerbitan tidak menentukan apakah sebuah karya termasuk historiografi kolonial.",
+      "BENAR. Historiografi kolonial dicirikan oleh perspektif Eropa-sentris: menempatkan Eropa sebagai pusat peradaban, meremehkan peran aktor lokal, dan menulis sejarah untuk kepentingan legitimasi kolonialisme. Raffles menulis dari posisi Letnan Gubernur Jenderal yang mewakili kepentingan Inggris.",
+      "Raffles memang tinggal di Jawa 1811–1816; pernyataan ini tidak benar secara historis."
+    ]
+  },
+
+  // Soal 5 — ans: 0 (A)
+  {
+    q: "Perbedaan UTAMA antara historiografi nasional dan historiografi kolonial terletak pada...",
+    opts: [
+      "Sudut pandang (perspektif) penulisan: nasional bersifat Indonesia-sentris sedangkan kolonial bersifat Eropa-sentris",
+      "Bahasa yang digunakan: nasional menggunakan bahasa Indonesia sedangkan kolonial menggunakan bahasa Belanda",
+      "Periode waktu yang ditulis: nasional hanya menulis sejarah setelah 1945 sedangkan kolonial sebelum 1945",
+      "Metode penelitian: nasional menggunakan metode ilmiah sedangkan kolonial hanya berdasarkan cerita lisan",
+      "Pengarang: nasional hanya bisa ditulis oleh orang Indonesia sedangkan kolonial hanya oleh orang Eropa"
+    ],
+    ans: 0,
+    exp: [
+      "BENAR. Perbedaan fundamental terletak pada PERSPEKTIF: Historiografi nasional menempatkan masyarakat Indonesia sebagai subjek dan aktor utama sejarah (Indonesia-sentris), sementara historiografi kolonial memandang sejarah dari kepentingan penguasa Eropa dan menempatkan pribumi sebagai objek (Eropa-sentris).",
+      "Bahasa bukan penentu kategorisasi; ada historiografi nasional yang ditulis dalam bahasa Belanda maupun Inggris.",
+      "Historiografi nasional bisa membahas periode sebelum 1945; batasannya bukan soal waktu melainkan perspektif.",
+      "Historiografi kolonial juga menggunakan metode ilmiah pada zamannya; perbedaannya pada perspektif, bukan metodologi.",
+      "Orang Eropa bisa menulis historiografi yang bercorak nasional, dan sebaliknya orang Indonesia bisa menulis dengan perspektif tertentu."
+    ]
+  },
+
+  // Soal 6 — ans: 4 (E)
+  {
+    q: "Tahapan dalam metode penelitian sejarah di mana sejarawan menyusun fakta-fakta yang telah diverifikasi menjadi sebuah narasi kronologis yang logis disebut...",
+    opts: [
+      "Heuristik, karena ini adalah proses inti yang menentukan kualitas sumber yang digunakan",
+      "Kritik eksternal, karena menguji kecocokan antara fakta satu dengan fakta lainnya",
+      "Kritik internal, karena memeriksa kebenaran isi dari setiap sumber secara mendalam",
+      "Historiografi, karena ini adalah proses menuangkan hasil penelitian ke dalam tulisan ilmiah",
+      "Interpretasi, karena sejarawan menafsirkan dan merangkai fakta menjadi satu pemahaman yang kohesif"
+    ],
+    ans: 4,
+    exp: [
+      "Heuristik adalah tahap AWAL pengumpulan sumber, bukan penyusunan narasi kronologis.",
+      "Kritik eksternal menguji keaslian fisik sumber, bukan merangkai narasi.",
+      "Kritik internal menguji kebenaran isi sumber, bukan menyusun narasi.",
+      "Historiografi adalah proses PENULISAN sejarah dalam bentuk karya ilmiah; ini tahap setelah interpretasi.",
+      "BENAR. Interpretasi (atau sintesis) adalah tahap ketiga di mana sejarawan menafsirkan makna fakta-fakta yang telah diverifikasi dan merangkainya menjadi satu narasi kronologis yang logis dan kohesif, sebelum dituangkan ke dalam penulisan (historiografi)."
+    ]
+  },
+
+  // Soal 7 — ans: 1 (B)
+  {
+    q: "Hubungan kausalitas dalam sejarah berarti...",
+    opts: [
+      "Setiap peristiwa sejarah bersifat kebetulan dan tidak dapat diprediksi sebab-akibatnya",
+      "Setiap peristiwa sejarah memiliki sebab yang mendahuluinya dan akibat yang mengikutinya secara logis",
+      "Hanya peristiwa besar seperti perang dan revolusi yang memiliki hubungan sebab-akibat",
+      "Hubungan kausalitas hanya bisa dibuktikan melalui dokumen tertulis, bukan sumber lisan",
+      "Sebab dan akibat peristiwa sejarah selalu bersifat tunggal dan sederhana"
+    ],
+    ans: 1,
+    exp: [
+      "Kausalitas justru menekankan bahwa peristiwa sejarah TIDAK terjadi secara kebetulan; selalu ada sebab yang bisa diidentifikasi.",
+      "BENAR. Kausalitas (sebab-akibat) adalah prinsip fundamental sejarah: setiap peristiwa terjadi karena adanya sebab (baik jangka panjang maupun pendek) dan setiap peristiwa menghasilkan akibat yang mempengaruhi peristiwa berikutnya. Ini yang membuat sejarah bisa dipelajari secara ilmiah.",
+      "Kausalitas berlaku untuk semua skala peristiwa sejarah, dari yang besar hingga kehidupan sosial sehari-hari.",
+      "Kausalitas bisa diidentifikasi melalui berbagai jenis sumber: tertulis, lisan, artefak, dan lainnya.",
+      "Peristiwa sejarah umumnya memiliki BANYAK sebab (multikausality) yang saling berinteraksi, bukan sebab tunggal."
+    ]
+  },
+
+  // Soal 8 — ans: 3 (D)
+  {
+    q: "Seorang sejarawan sedang menulis buku tentang Perang Diponegoro berdasarkan hasil penelitiannya. Tahapan metode penelitian yang sedang dilakukannya adalah...",
+    opts: [
+      "Heuristik, karena ia sedang aktif mencari dan mengumpulkan sumber-sumber tentang Perang Diponegoro",
+      "Kritik sumber, karena ia menguji kebenaran fakta-fakta tentang Perang Diponegoro",
+      "Interpretasi, karena ia sedang menafsirkan makna peristiwa Perang Diponegoro",
+      "Historiografi, karena ia sedang menuangkan hasil penelitiannya ke dalam bentuk karya tulis ilmiah",
+      "Verifikasi, karena ia memverifikasi kembali data-data yang digunakan dalam buku tersebut"
+    ],
+    ans: 3,
+    exp: [
+      "Heuristik adalah pengumpulan sumber, bukan penulisan buku; ini dilakukan di tahap awal penelitian.",
+      "Kritik sumber dilakukan setelah mengumpulkan sumber, sebelum interpretasi dan penulisan.",
+      "Interpretasi adalah tahap menafsirkan fakta, dilakukan sebelum menulis buku.",
+      "BENAR. Historiografi adalah tahap akhir metode penelitian sejarah berupa penulisan hasil penelitian menjadi karya ilmiah (buku, artikel, skripsi). Sejarawan yang sedang menulis buku berdasarkan penelitiannya sedang berada di tahap historiografi.",
+      "Verifikasi/kritik adalah tahap yang sudah dilalui sebelum penulisan buku dimulai."
+    ]
+  },
+
+  // ══ TOPIK 2: Asal-Usul Nenek Moyang & Praaksara (soal 9-15) ══
+
+  // Soal 9 — ans: 0 (A)
+  {
+    q: "Teori Out of Taiwan tentang asal-usul nenek moyang bangsa Indonesia didukung oleh bukti...",
+    opts: [
+      "Kesesuaian rumpun bahasa Austronesia antara penduduk Taiwan dengan suku-suku di Indonesia serta pola penyebaran artefak",
+      "Penemuan fosil manusia purba di Taiwan yang morfologinya sama dengan fosil di Indonesia",
+      "Kesamaan sistem pertanian tradisional antara petani Taiwan modern dengan petani Indonesia",
+      "Kesamaan fisik antara penduduk Taiwan dengan mayoritas suku bangsa di Indonesia",
+      "Adanya jalur migrasi darat yang menghubungkan Taiwan dengan kepulauan Indonesia pada masa prasejarah"
+    ],
+    ans: 0,
+    exp: [
+      "BENAR. Bukti utama Teori Out of Taiwan adalah linguistik (kebahasaan): rumpun bahasa Austronesia tersebar dari Taiwan hingga Madagaskar, Melanesia, dan Polinesia. Didukung pula oleh arkeologi: pola distribusi tembikar Lapita yang sesuai dengan jalur migrasi dari Taiwan ke selatan.",
+      "Bukti fosil manusia purba bukan argumen utama Teori Out of Taiwan; teori ini lebih berbasis linguistik dan arkeologi.",
+      "Kesamaan sistem pertanian modern bukan bukti ilmiah yang kuat untuk teori asal-usul prasejarah.",
+      "Kesamaan fisik saja tidak cukup sebagai bukti migrasi; banyak kelompok manusia berkembang secara konvergen.",
+      "Taiwan adalah pulau; tidak ada jalur darat ke Indonesia. Migrasi terjadi melalui jalur laut."
+    ]
+  },
+
+  // Soal 10 — ans: 2 (C)
+  {
+    q: "Perbedaan UTAMA antara Proto Melayu dan Deutero Melayu yang PALING tepat adalah...",
+    opts: [
+      "Proto Melayu berasal dari Afrika sedangkan Deutero Melayu berasal dari Asia",
+      "Proto Melayu membawa kebudayaan perunggu sedangkan Deutero Melayu membawa kebudayaan batu",
+      "Proto Melayu adalah gelombang migrasi pertama dengan kebudayaan Neolitikum, sedangkan Deutero Melayu adalah gelombang kedua dengan kebudayaan logam yang lebih maju",
+      "Proto Melayu menetap di Kalimantan sedangkan Deutero Melayu menetap di Jawa dan Sumatera",
+      "Proto Melayu tidak meninggalkan keturunan sedangkan Deutero Melayu menjadi nenek moyang semua suku di Indonesia"
+    ],
+    ans: 2,
+    exp: [
+      "Baik Proto maupun Deutero Melayu berasal dari Asia (via Yunnan, Cina Selatan), bukan Afrika.",
+      "Ini terbalik; Proto Melayu yang datang lebih awal membawa kebudayaan batu (Neolitikum), bukan perunggu.",
+      "BENAR. Proto Melayu (Melayu Tua) adalah gelombang migrasi PERTAMA membawa kebudayaan Neolitikum (batu muda). Keturunannya adalah suku Toraja, Dayak, Batak. Deutero Melayu (Melayu Muda) adalah gelombang KEDUA membawa kebudayaan logam (perunggu/besi). Keturunannya suku Jawa, Bugis, Melayu.",
+      "Penyebaran kedua kelompok jauh lebih luas dan kompleks; tidak terbatas pada wilayah tertentu.",
+      "Keduanya meninggalkan keturunan; suku-suku seperti Toraja dan Dayak adalah keturunan Proto Melayu."
+    ]
+  },
+
+  // Soal 11 — ans: 3 (D)
+  {
+    q: "Teori Nusantara tentang asal-usul bangsa Indonesia berbeda dari Teori Out of Taiwan karena...",
+    opts: [
+      "Teori Nusantara didukung oleh bukti genetik DNA sedangkan Out of Taiwan hanya didukung linguistik",
+      "Teori Nusantara menyatakan nenek moyang berasal dari India sedangkan Out of Taiwan dari Taiwan",
+      "Teori Nusantara hanya berlaku untuk suku Jawa sedangkan Out of Taiwan untuk semua suku",
+      "Teori Nusantara menyatakan nenek moyang bangsa Indonesia berasal dari dalam wilayah Nusantara itu sendiri, bukan dari luar",
+      "Teori Nusantara menyatakan migrasi terjadi dari Indonesia ke Taiwan, bukan sebaliknya"
+    ],
+    ans: 3,
+    exp: [
+      "Teori Nusantara justru lebih mengandalkan argumen peradaban tinggi lokal dan artefak; Out of Taiwan lebih kuat secara linguistik.",
+      "Teori Nusantara menyatakan asal-usul dari dalam Nusantara sendiri, bukan dari India.",
+      "Teori Nusantara diklaim berlaku untuk seluruh bangsa Indonesia, bukan hanya suku Jawa.",
+      "BENAR. Perbedaan inti: Teori Nusantara berpendapat bahwa leluhur bangsa Indonesia sudah ada dan berkembang di Nusantara sejak lama (penduduk asli), didukung argumen tingginya peradaban lokal. Sementara Out of Taiwan berpendapat nenek moyang bermigrasi dari luar (Taiwan).",
+      "Meski ada teori 'Out of Sundaland' yang mirip ide ini, Teori Nusantara secara klasik bukan tentang migrasi ke Taiwan."
+    ]
+  },
+
+  // Soal 12 — ans: 0 (A)
+  {
+    q: "Jalur Barat migrasi Proto Melayu ke Nusantara melewati rute...",
+    opts: [
+      "Semenanjung Melayu → Sumatera → menyebar ke wilayah Nusantara lainnya",
+      "Filipina → Kalimantan → Jawa → Nusantara bagian barat",
+      "India → Sri Lanka → Sumatra → Jawa",
+      "Vietnam → Kamboja → Thailand → Semenanjung Melayu → Sumatera",
+      "Taiwan → Filipina → Sulawesi → Nusantara"
+    ],
+    ans: 0,
+    exp: [
+      "BENAR. Jalur Barat Proto Melayu: dari daratan Asia (Yunnan/Indocina) → Semenanjung Melayu → menyeberang ke Sumatera → lalu menyebar ke Jawa, Kalimantan, dan bagian Nusantara lainnya. Jalur Timur melewati Filipina → Sulawesi.",
+      "Rute ini lebih mendekati jalur migrasi Deutero Melayu via jalur Timur/Filipina; bukan Jalur Barat.",
+      "India tidak termasuk dalam jalur migrasi Proto Melayu; migrasi berasal dari Asia Tenggara daratan (Yunnan).",
+      "Urutan ini terlalu panjang dan tidak sesuai dengan teori jalur migrasi yang diterima secara akademis.",
+      "Ini lebih sesuai dengan teori migrasi Austronesia dari Taiwan; berbeda dari jalur Proto Melayu."
+    ]
+  },
+
+  // Soal 13 — ans: 4 (E)
+  {
+    q: "Suku yang merupakan keturunan LANGSUNG dari Proto Melayu (Melayu Tua) di Indonesia adalah...",
+    opts: [
+      "Suku Jawa dan Suku Melayu, karena mendiami daerah yang pertama kali disinggahi Proto Melayu",
+      "Suku Bugis dan Suku Makassar, karena dikenal sebagai pelaut ulung yang mewarisi tradisi migrasi",
+      "Suku Minangkabau dan Suku Aceh, karena tinggal di Sumatera yang menjadi jalur masuk pertama",
+      "Suku Sunda dan Suku Betawi, karena mendiami wilayah Jawa Barat yang dekat dengan jalur masuk",
+      "Suku Dayak dan Suku Toraja, karena tinggal di pedalaman dan mempertahankan tradisi yang lebih tua"
+    ],
+    ans: 4,
+    exp: [
+      "Suku Jawa dan Melayu justru merupakan keturunan Deutero Melayu yang datang lebih belakangan.",
+      "Suku Bugis dan Makassar adalah keturunan Deutero Melayu; dikenal sebagai pelaut adalah ciri kebudayaan yang berkembang kemudian.",
+      "Suku Minangkabau dan Aceh umumnya dikategorikan sebagai keturunan Deutero Melayu.",
+      "Suku Sunda dan Betawi termasuk dalam rumpun keturunan Deutero Melayu.",
+      "BENAR. Suku Dayak (Kalimantan) dan Toraja (Sulawesi Selatan) diidentifikasi sebagai keturunan Proto Melayu karena tinggal di wilayah pedalaman dan mempertahankan tradisi budaya yang lebih kuno. Suku lain keturunan Proto Melayu: Batak (Sumatera), Sasak (Lombok)."
+    ]
+  },
+
+  // Soal 14 — ans: 2 (C)
+  {
+    q: "Ciri fisik utama Proto Melayu yang membedakannya dari ras Negrito (penduduk paling awal) adalah...",
+    opts: [
+      "Memiliki rambut keriting dan kulit sangat gelap berbeda dengan mayoritas penduduk Nusantara",
+      "Bertubuh sangat tinggi dan atletis karena berasal dari daerah pegunungan Asia Tengah",
+      "Berkulit kuning kecokelatan dengan rambut lurus, berbeda dari Negrito yang berambut keriting dan berkulit lebih gelap",
+      "Memiliki mata sipit seperti ras Mongoloid murni karena berasal dari Cina Utara",
+      "Memiliki ciri campuran antara Australoid dan Mongoloid yang sangat menonjol"
+    ],
+    ans: 2,
+    exp: [
+      "Rambut keriting dan kulit sangat gelap adalah ciri Negrito, bukan Proto Melayu.",
+      "Proto Melayu bukan dari Asia Tengah; mereka berasal dari Yunnan (Cina Selatan/Asia Tenggara daratan).",
+      "BENAR. Proto Melayu memiliki ciri fisik: kulit kuning kecokelatan, rambut lurus atau sedikit bergelombang. Ini berbeda dari Negrito (rambut keriting pendek/spiral, kulit sangat gelap) yang merupakan penduduk lebih awal.",
+      "Mata sipit sangat khas Mongoloid murni; Proto Melayu memiliki percampuran ciri fisik yang lebih beragam.",
+      "Ciri campuran Australoid-Mongoloid lebih tepat untuk menggambarkan kelompok Melanesoid, bukan spesifik Proto Melayu."
+    ]
+  },
+
+  // Soal 15 — ans: 1 (B)
+  {
+    q: "Pernyataan yang SALAH mengenai Deutero Melayu adalah...",
+    opts: [
+      "Deutero Melayu datang ke Nusantara setelah Proto Melayu dan membawa kebudayaan logam",
+      "Deutero Melayu adalah gelombang migrasi pertama yang masuk ke Nusantara sebelum Proto Melayu",
+      "Keturunan Deutero Melayu meliputi suku Jawa, Bugis, dan Melayu yang kini tersebar luas",
+      "Deutero Melayu membawa teknologi pembuatan alat dari perunggu yang lebih maju",
+      "Deutero Melayu memasuki Nusantara melalui jalur yang melibatkan kepulauan Filipina di sebelah timur"
+    ],
+    ans: 1,
+    exp: [
+      "Ini BENAR — Deutero memang datang setelah Proto dan membawa kebudayaan logam; bukan pernyataan yang salah.",
+      "BENAR (ini yang SALAH). Pernyataan bahwa Deutero Melayu adalah gelombang PERTAMA adalah KELIRU. Yang pertama adalah Proto Melayu (Melayu Tua), kemudian diikuti Deutero Melayu (Melayu Muda) sebagai gelombang KEDUA.",
+      "Ini BENAR — suku Jawa, Bugis, Melayu memang keturunan Deutero Melayu; bukan pernyataan yang salah.",
+      "Ini BENAR — kebudayaan logam (perunggu/besi) memang dibawa oleh Deutero Melayu; bukan yang salah.",
+      "Ini BENAR — jalur Timur via Filipina memang salah satu jalur migrasi Deutero Melayu; bukan yang salah."
+    ]
+  },
+
+  // ══ TOPIK 3: Teknologi & Budaya Praaksara (soal 16-21) ══
+
+  // Soal 16 — ans: 4 (E)
+  {
+    q: "Kebudayaan Pacitan pada zaman Paleolithikum menghasilkan artefak berupa...",
+    opts: [
+      "Gerabah dan tembikar halus yang dibentuk dengan teknik roda putar",
+      "Nekara dan moko perunggu dengan motif geometris yang indah",
+      "Perhiasan gelang dan kalung dari batu permata yang diasah halus",
+      "Alat-alat dari tulang hewan dan serpihan batu (flakes) untuk berburu",
+      "Kapak genggam dan kapak perimbas dari batu yang masih kasar (core tool)"
+    ],
+    ans: 4,
+    exp: [
+      "Gerabah dan tembikar adalah produk Zaman Neolitikum, bukan Paleolithikum.",
+      "Nekara dan moko perunggu adalah produk Zaman Logam/Perundagian, jauh setelah Paleolithikum.",
+      "Perhiasan yang diasah halus adalah ciri Neolitikum; teknologi Paleolithikum masih sangat kasar.",
+      "Alat dari tulang hewan dan flakes adalah ciri Kebudayaan NGANDONG, bukan Kebudayaan Pacitan.",
+      "BENAR. Kebudayaan Pacitan (di Pacitan, Jawa Timur) menghasilkan alat-alat batu kasar berupa kapak genggam (hand axe) dan kapak perimbas (chopper) menggunakan teknik core tool (batu inti). Ini adalah ciri khas Paleolithikum."
+    ]
+  },
+
+  // Soal 17 — ans: 2 (C)
+  {
+    q: "Revolusi Neolitik dianggap sebagai perubahan terbesar dalam sejarah umat manusia karena...",
+    opts: [
+      "Manusia mulai menggunakan api untuk memasak dan menghangatkan diri",
+      "Manusia pertama kali berhasil membuat perkakas dari logam secara massal",
+      "Terjadi perubahan fundamental dari pola hidup food gathering menjadi food producing, mendorong kehidupan menetap dan berkembangnya peradaban",
+      "Manusia mulai mengenal sistem tulisan untuk mencatat hasil panen dan transaksi barter",
+      "Ditemukannya teknik pengairan (irigasi) yang memungkinkan pertanian skala besar"
+    ],
+    ans: 2,
+    exp: [
+      "Penggunaan api ditemukan jauh lebih awal, pada masa Paleolithikum; bukan bagian dari Revolusi Neolitik.",
+      "Teknologi logam berkembang setelah Neolitikum, pada Zaman Perunggu dan Besi; bukan bagian revolusi Neolitik.",
+      "BENAR. Revolusi Neolitik (±10.000 SM) adalah transisi dari food gathering (berburu-meramu, nomaden) ke food producing (bercocok tanam dan beternak, menetap). Dampaknya luar biasa: masyarakat menetap → desa terbentuk → spesialisasi kerja → perdagangan → peradaban kota berkembang.",
+      "Sistem tulisan berkembang kemudian di Mesopotamia (±3200 SM) sebagai akibat meningkatnya kompleksitas masyarakat pasca-Revolusi Neolitik.",
+      "Irigasi berkembang sebagai teknologi turunan dari Revolusi Neolitik, bukan penyebab utamanya."
+    ]
+  },
+
+  // Soal 18 — ans: 0 (A)
+  {
+    q: "Pengaruh Budaya Dongson dari Vietnam Utara pada Zaman Perundagian (Logam) di Nusantara terlihat dari...",
+    opts: [
+      "Teknik pembuatan nekara perunggu dengan motif geometris khas yang ditemukan di berbagai wilayah Nusantara",
+      "Masuknya sistem pertanian sawah basah yang menggunakan kerbau sebagai hewan bajak",
+      "Berkembangnya kepercayaan animisme dan dinamisme di kalangan masyarakat Nusantara",
+      "Diperkenalkannya teknik pembuatan gerabah dengan roda putar dari Vietnam",
+      "Masuknya sistem perdagangan barter antar pulau yang terorganisir"
+    ],
+    ans: 0,
+    exp: [
+      "BENAR. Pengaruh Budaya Dongson (Vietnam Utara, ±1000-1 SM) paling jelas terlihat pada nekara perunggu bergaya Dongson yang ditemukan di Sumatera, Jawa, Bali, dan NTT. Motif geometris, spiral, dan figur manusia pada nekara ini identik dengan artefak Dongson di Vietnam.",
+      "Pertanian sawah basah berkembang dari proses lokal dan pengaruh India, tidak spesifik dari Dongson.",
+      "Animisme dan dinamisme berkembang jauh sebelum pengaruh Dongson; ini kepercayaan praaksara yang lebih tua.",
+      "Gerabah roda putar berkembang pada Neolitikum; Budaya Dongson bukan sumber utama teknologi ini.",
+      "Perdagangan barter antar pulau sudah ada sebelum pengaruh Dongson dan berkembang dari dinamika lokal."
+    ]
+  },
+
+  // Soal 19 — ans: 3 (D)
+  {
+    q: "Teknik a cire perdue (lost-wax casting) pada Zaman Perundagian digunakan untuk...",
+    opts: [
+      "Membuat gerabah dengan menekan tanah liat ke dalam cetakan lilin yang dibakar",
+      "Mengukir relief pada batu besar untuk membuat dolmen dan menhir",
+      "Mewarnai kain tenun dengan teknik celup menggunakan lilin sebagai perintang warna",
+      "Mencetak benda perunggu kompleks dengan menuangkan logam cair ke dalam cetakan lilin yang dikelilingi tanah liat, lalu lilinnya dicairkan keluar",
+      "Mengawetkan jenazah dengan membalutnya dalam lapisan lilin lebah sebelum dikubur"
+    ],
+    ans: 3,
+    exp: [
+      "Gerabah dibuat dari tanah liat, tidak menggunakan teknik lilin; ini adalah proses yang berbeda.",
+      "Mengukir batu besar adalah teknik megalitik yang tidak memerlukan lilin.",
+      "Teknik celup lilin pada kain adalah batik, teknik tekstil yang berbeda dari pengecoran logam.",
+      "BENAR. A cire perdue: (1) buat model dari lilin, (2) lapisi dengan tanah liat, (3) panaskan hingga lilin mencair dan keluar, (4) tuang perunggu cair ke rongga yang ditinggalkan lilin, (5) pecahkan cetakan tanah liat. Menghasilkan karya perunggu sekali pakai cetakan dengan bentuk kompleks.",
+      "Pengawetan jenazah dengan lilin bukan praktik yang ada di kebudayaan Perundagian Nusantara."
+    ]
+  },
+
+  // Soal 20 — ans: 1 (B)
+  {
+    q: "Penguburan tidak langsung pada tradisi megalitik menggunakan...",
+    opts: [
+      "Lubang galian dalam tanah tanpa wadah apapun, jenazah langsung diletakkan di dasar lubang",
+      "Wadah penguburan seperti sarkofagus (peti batu), kubur batu, atau tempayan tanah liat",
+      "Pembakaran jenazah (kremasi) dan abu dikubur dalam guci kecil di bawah menhir",
+      "Penguburan di atas permukaan tanah dalam rumah panggung khusus untuk orang-orang terhormat",
+      "Mumifikasi jenazah sebelum diletakkan dalam dolmen di tengah perkampungan"
+    ],
+    ans: 1,
+    exp: [
+      "Penguburan tanpa wadah langsung di tanah adalah penguburan LANGSUNG, bukan tidak langsung.",
+      "BENAR. Penguburan TIDAK LANGSUNG menggunakan wadah sebagai perantara antara jenazah dan tanah: sarkofagus (peti dari batu berukir), kubur batu (peti batu persegi), atau tempayan (gerabah besar). Ini umumnya untuk orang-orang dengan status sosial lebih tinggi dalam komunitas megalitik.",
+      "Kremasi adalah tradisi yang lebih terkait dengan pengaruh Hindu-Buddha di kemudian hari, bukan tradisi megalitik asli.",
+      "Penguburan di rumah panggung bukan tradisi megalitik Nusantara yang umum.",
+      "Mumifikasi adalah tradisi Mesir Kuno; tidak ditemukan dalam tradisi megalitik Nusantara."
+    ]
+  },
+
+  // Soal 21 — ans: 0 (A)
+  {
+    q: "Perbedaan antara teknik bivalve dan a cire perdue dalam pembuatan benda perunggu adalah...",
+    opts: [
+      "Bivalve menggunakan cetakan dua sisi yang bisa dipakai berulang kali, sementara a cire perdue menggunakan cetakan lilin sekali pakai yang menghasilkan detail lebih halus",
+      "Bivalve hanya untuk perunggu sedangkan a cire perdue bisa untuk emas dan perak juga",
+      "Bivalve menggunakan lilin lebah sedangkan a cire perdue menggunakan tanah liat sebagai cetakan",
+      "Bivalve adalah teknik Vietnam sedangkan a cire perdue adalah teknik asli Nusantara",
+      "Bivalve menghasilkan benda yang lebih halus sedangkan a cire perdue menghasilkan benda yang lebih kasar"
+    ],
+    ans: 0,
+    exp: [
+      "BENAR. Bivalve: cetakan dua belahan (bisa batu atau tanah liat) yang disatukan, bisa dipakai berulang (reusable mold), cocok untuk benda dengan bentuk sederhana seperti kapak. A cire perdue: cetakan lilin sekali pakai, bisa membuat bentuk sangat kompleks dan detail halus.",
+      "Keduanya umumnya digunakan untuk perunggu; perbedaannya bukan pada jenis logam yang digunakan.",
+      "Ini terbalik; justru a cire perdue yang menggunakan lilin dan tanah liat, bukan bivalve.",
+      "Kedua teknik digunakan dalam Budaya Dongson dan tersebar ke Nusantara; bukan milik satu budaya eksklusif.",
+      "Ini juga terbalik; a cire perdue menghasilkan detail LEBIH halus dibanding bivalve."
+    ]
+  },
+
+  // ══ TOPIK 4: Masuknya Hindu-Buddha ke Nusantara (soal 22-29) ══
+
+  // Soal 22 — ans: 3 (D)
+  {
+    q: "Teori Brahmana tentang masuknya Hindu-Buddha ke Indonesia diperkuat oleh fakta bahwa...",
+    opts: [
+      "Kaum Brahmana adalah kasta pedagang yang paling aktif berlayar ke Nusantara",
+      "Prasasti-prasasti awal di Indonesia menggunakan bahasa Melayu yang dikuasai semua kalangan",
+      "Para Brahmana adalah prajurit yang menaklukkan wilayah Nusantara dan memperkenalkan agama",
+      "Prasasti tertua di Indonesia (Yupa) menggunakan bahasa Sanskerta yang hanya dikuasai kasta Brahmana, dan upacara keagamaan seperti Vratyastoma hanya bisa dipimpin Brahmana",
+      "Kaum Brahmana menikahi putri-putri raja lokal dan menyebarkan agama melalui keluarga"
+    ],
+    ans: 3,
+    exp: [
+      "Kaum pedagang adalah kasta Waisya, bukan Brahmana; Teori Waisya (N.J. Krom) yang berpendapat pedagang yang menyebarkan.",
+      "Prasasti awal (seperti Yupa, abad ke-4 M) justru menggunakan bahasa SANSKERTA, bukan Melayu; ini justru mendukung Teori Brahmana.",
+      "Kaum Brahmana adalah pendeta/rohaniwan, bukan prajurit; penaklukan militer lebih ke teori Ksatria.",
+      "BENAR. Dua argumen kuat Teori Brahmana: (1) Prasasti Yupa (Kutai, ±375 M) menggunakan bahasa Sanskerta — bahasa suci yang hanya dikuasai Brahmana; (2) Upacara Vratyastoma (menghindukan seseorang) mutlak dipimpin Brahmana. Ini menunjukkan peran sentral Brahmana dalam Hinduisasi.",
+      "Pernikahan lintas kasta adalah argumen Teori Waisya, bukan Teori Brahmana."
+    ]
+  },
+
+  // Soal 23 — ans: 1 (B)
+  {
+    q: "Teori Waisya yang dikemukakan oleh N.J. Krom berpendapat bahwa Hindu-Buddha masuk ke Indonesia melalui...",
+    opts: [
+      "Para raja Ksatria India yang menaklukkan wilayah Nusantara dan memperkenalkan sistem kerajaan Hindu",
+      "Para pedagang India (kasta Waisya) yang menetap dan menikah dengan penduduk lokal sehingga menyebarkan budaya India secara organik",
+      "Para bhiksu Buddha yang melakukan perjalanan misionaris ke Nusantara untuk menyebarkan ajaran Gautama",
+      "Para Brahmana yang diundang oleh penguasa lokal untuk memimpin upacara dan mendirikan kerajaan Hindu",
+      "Budak-budak India yang dibawa ke Nusantara oleh para pedagang dan membawa serta kepercayaan mereka"
+    ],
+    ans: 1,
+    exp: [
+      "Ini adalah inti Teori Ksatria (F.D.K. Bosch), bukan Teori Waisya Krom.",
+      "BENAR. N.J. Krom dalam Teori Waisya berpendapat pedagang India (kasta Waisya) yang paling aktif berlayar ke Nusantara. Mereka menetap di pelabuhan, menikahi wanita lokal, dan secara alami memperkenalkan budaya India termasuk agama Hindu-Buddha kepada keluarga dan komunitas sekitar.",
+      "Ini lebih ke Teori Arus Balik atau penyebaran aktif biksu; bukan inti Teori Waisya.",
+      "Ini adalah inti Teori Brahmana (J.C. van Leur), bukan Teori Waisya.",
+      "Tidak ada teori akademis yang menyatakan Hindu-Buddha masuk melalui perbudakan."
+    ]
+  },
+
+  // Soal 24 — ans: 4 (E)
+  {
+    q: "Monopoli keagamaan kasta Brahmana dalam agama Hindu menjadi salah satu argumen Teori Brahmana karena...",
+    opts: [
+      "Brahmana adalah satu-satunya kasta yang diizinkan berdagang ke luar India",
+      "Hanya Brahmana yang boleh membuat kapal dan berlayar ke wilayah asing",
+      "Brahmana menguasai teknologi pertanian yang dibutuhkan masyarakat Nusantara",
+      "Brahmana adalah kasta militer yang mampu memaksa raja-raja lokal memeluk agama Hindu",
+      "Hanya Brahmana yang menguasai kitab Weda dan mampu memimpin ritual keagamaan; tanpa Brahmana, Hinduisasi formal tidak mungkin terjadi"
+    ],
+    ans: 4,
+    exp: [
+      "Kasta Waisya (pedagang) yang aktif berdagang lintas wilayah; Brahmana adalah rohaniwan.",
+      "Perjalanan laut tidak eksklusif milik Brahmana; semua kasta bisa berlayar.",
+      "Pertanian bukan keahlian spesifik Brahmana; mereka adalah pengasuh pengetahuan suci.",
+      "Militer adalah domain kasta Ksatria, bukan Brahmana.",
+      "BENAR. Hinduisme adalah agama yang sangat ritualistik dan hierarkis. Upacara-upacara penting (termasuk Vratyastoma yang menghindukan non-Hindu) hanya SAH jika dipimpin Brahmana. Kitab Weda adalah milik dan tanggung jawab Brahmana. Ini berarti proses Hinduisasi formal PASTI melibatkan Brahmana."
+    ]
+  },
+
+  // Soal 25 — ans: 2 (C)
+  {
+    q: "Konsep Dewaraja dalam sistem pemerintahan kerajaan Hindu-Buddha di Nusantara berarti...",
+    opts: [
+      "Raja adalah hamba dewa yang bertanggung jawab langsung kepada para dewa di kayangan",
+      "Raja dipilih oleh para dewa melalui proses musyawarah para pendeta Brahmana",
+      "Raja dianggap sebagai titisan atau perwujudan dewa di dunia sehingga memiliki kekuasaan mutlak yang bersifat sakral",
+      "Raja harus menjalani ritual khusus untuk membuktikan dirinya layak menjadi titisan dewa",
+      "Setiap keputusan raja harus mendapat persetujuan para Brahmana yang mewakili suara para dewa"
+    ],
+    ans: 2,
+    exp: [
+      "Raja dalam konsep Dewaraja bukan hamba dewa; ia ADALAH dewa yang menjelma (inkarnasi), bukan bawahan.",
+      "Pemilihan raja melalui musyawarah Brahmana tidak sesuai dengan konsep Dewaraja yang menempatkan raja sebagai dewa itu sendiri.",
+      "BENAR. Dewaraja (Sanskrit: 'raja dewa') berarti raja adalah PENJELMAAN dewa di bumi. Di Jawa, raja sering diidentifikasi dengan Siwa atau Wisnu. Konsep ini memberikan legitimasi sakral atas kekuasaan mutlak raja karena rakyat tidak sekadar taat pada manusia, tetapi pada dewa.",
+      "Ritual penobatan memang ada, tetapi inti Dewaraja adalah STATUS raja sebagai dewa, bukan sekadar proses pembuktian.",
+      "Meski Brahmana memiliki pengaruh besar, konsep Dewaraja menempatkan raja sebagai otoritas tertinggi yang setara dewa."
+    ]
+  },
+
+  // Soal 26 — ans: 3 (D)
+  {
+    q: "Fungsi UTAMA candi dalam tradisi Hindu-Buddha di Indonesia BERBEDA dari fungsi kuil di India karena...",
+    opts: [
+      "Candi di Indonesia digunakan sebagai tempat ibadah sehari-hari bagi rakyat umum",
+      "Candi di Indonesia berfungsi sebagai benteng pertahanan kerajaan dari serangan musuh",
+      "Candi di Indonesia lebih berfungsi sebagai tempat penyimpanan harta kerajaan",
+      "Candi di Indonesia merupakan tempat pemujaan roh raja yang telah wafat dan menyatu kembali dengan dewa pelindungnya, mengadopsi konsep punden berundak lokal",
+      "Candi di Indonesia berfungsi sebagai sekolah agama (gurukul) untuk mendidik calon pendeta"
+    ],
+    ans: 3,
+    exp: [
+      "Di India, kuil adalah tempat ibadah publik yang ramai; di Indonesia, candi lebih bersifat ritual pemakaman eksklusif.",
+      "Candi bukan bangunan pertahanan militer; fungsinya keagamaan dan ritual.",
+      "Penyimpanan harta kerajaan bukan fungsi utama candi; ada bangunan lain untuk keperluan itu.",
+      "BENAR. Candi di Indonesia adalah MAKAM atau tempat pemujaan raja yang telah meninggal. Konsep lokal 'punden berundak' (tempat pemujaan leluhur di bukit) bertemu dengan konsep Hindu; candi menjadi tempat 'bersemayamnya' roh raja yang telah menyatu kembali dengan dewa penitisnya (misalnya: Candi Singhasari untuk Ken Dedes).",
+      "Fungsi pendidikan agama lebih ke ashram/pesantren di dalam kompleks kerajaan; bukan fungsi utama candi."
+    ]
+  },
+
+  // Soal 27 — ans: 1 (B)
+  {
+    q: "Kerajaan Sriwijaya mencapai puncak kejayaannya pada abad ke-8 dan ke-9 M karena...",
+    opts: [
+      "Berhasil menaklukkan Kerajaan Majapahit dan menguasai seluruh Pulau Jawa",
+      "Menguasai jalur perdagangan Selat Malaka dan menjadi pusat studi agama Buddha internasional di bawah Raja Balaputradewa",
+      "Memiliki armada militer terkuat di Asia Tenggara yang tidak terkalahkan",
+      "Berhasil membangun jaringan irigasi terluas di Nusantara untuk mendukung pertanian",
+      "Mendapat dukungan langsung dari Dinasti Tang di Cina sebagai sekutu militer"
+    ],
+    ans: 1,
+    exp: [
+      "Sriwijaya dan Majapahit tidak hidup di era yang sama; Sriwijaya (abad 7-13 M), Majapahit (1293-1527 M). Sriwijaya tidak menaklukkan Majapahit.",
+      "BENAR. Sriwijaya (berpusat di Palembang/Sumatera Selatan) menjadi kekuatan besar karena: (1) menguasai Selat Malaka sebagai jalur perdagangan internasional, memungut pajak dari kapal dagang; (2) di era Raja Balaputradewa (abad 9 M), menjadi pusat studi Buddha terkemuka di Asia — peziarah Cina seperti I Tsing belajar di sini sebelum ke India.",
+      "Armada militer memang kuat, namun bukan faktor utama kejayaan; perdagangan dan diplomasi lebih dominan.",
+      "Sriwijaya adalah kerajaan maritim, bukan agraris; irigasi bukan faktor kejayaannya.",
+      "Sriwijaya memiliki hubungan diplomatik dengan Cina, tetapi bukan sebagai 'sekutu militer'; hubungannya lebih ke dagang."
+    ]
+  },
+
+  // Soal 28 — ans: 4 (E)
+  {
+    q: "Perbedaan karakteristik kerajaan di Jawa Tengah (seperti Mataram Kuno) dengan kerajaan di Jawa Timur (seperti Singhasari/Majapahit) yang PALING tepat adalah...",
+    opts: [
+      "Jawa Tengah berbasis perdagangan maritim sedangkan Jawa Timur berbasis pertanian pedalaman",
+      "Kerajaan Jawa Tengah selalu lebih kuat militarnya dibandingkan kerajaan Jawa Timur",
+      "Jawa Tengah menganut agama Budha sedangkan Jawa Timur seluruhnya menganut agama Hindu",
+      "Kerajaan Jawa Tengah lebih banyak membangun pelabuhan sedangkan Jawa Timur membangun candi",
+      "Jawa Tengah lebih bercorak agraris-feodal dengan basis kekuatan dari pedalaman sawah, sedangkan Jawa Timur lebih bercorak maritim-komersial dan terbuka ke perdagangan luar negeri"
+    ],
+    ans: 4,
+    exp: [
+      "Ini terbalik; justru Jawa Timur (dengan akses ke Selat Madura dan pantai utara) lebih berorientasi maritim.",
+      "Kekuatan militer tidak selalu korelatif dengan letak geografis; tidak bisa digeneralisasi seperti ini.",
+      "Mataram Kuno memiliki periode Hindu (Sanjaya) dan Buddha (Syailendra); Jawa Timur juga campuran.",
+      "Ini juga terbalik dari kenyataan sejarah.",
+      "BENAR. Mataram Kuno (Jawa Tengah) berbasis pertanian sawah pedalaman, lebih feodal dan tertutup. Singhasari-Majapahit (Jawa Timur) memanfaatkan sungai-sungai besar (Brantas) untuk akses perdagangan, lebih terbuka ke pengaruh luar dan ekspansi maritim."
+    ]
+  },
+
+  // ══ TOPIK 5: Kerajaan Hindu-Buddha Nusantara (soal 29-35) ══
+
+  // Soal 29 — ans: 0 (A)
+  {
+    q: "Prasasti Yupa yang ditemukan di Muara Kaman, Kalimantan Timur, penting sebagai bukti sejarah karena...",
+    opts: [
+      "Merupakan bukti kerajaan bercorak Hindu pertama di Indonesia (Kutai) dan menggunakan bahasa Sanskerta yang menunjukkan pengaruh budaya India",
+      "Prasasti ini menceritakan tentang perjalanan para pedagang India yang pertama kali tiba di Nusantara",
+      "Yupa adalah bukti bahwa masyarakat Nusantara sudah mampu membuat prasasti sebelum pengaruh India masuk",
+      "Prasasti Yupa menggunakan bahasa Melayu Kuno yang menjadi nenek moyang bahasa Indonesia",
+      "Merupakan prasasti tertua di dunia yang membuktikan bahwa Indonesia adalah pusat peradaban kuno"
+    ],
+    ans: 0,
+    exp: [
+      "BENAR. Prasasti Yupa (7 buah, ±375 M) adalah bukti tertulis tertua tentang kerajaan Hindu di Indonesia (Kerajaan Kutai). Ditulis dalam bahasa Sanskerta dengan huruf Pallawa, mencatat silsilah raja dan upacara kurban (yajña) yang dipimpin Raja Mulawarman. Penggunaan Sanskerta menunjukkan pengaruh India yang kuat.",
+      "Yupa menceritakan kerajaan Kutai dan raja-rajanya, bukan perjalanan pedagang India.",
+      "Yupa justru menunjukkan PENGARUH India yang kuat (Sanskerta, huruf Pallawa); bukan produksi lokal sebelum India.",
+      "Yupa menggunakan bahasa SANSKERTA, bukan Melayu Kuno. Prasasti Melayu Kuno tertua adalah Prasasti Kedukan Bukit (Sriwijaya, 683 M).",
+      "Prasasti Yupa memang penting, tetapi bukan 'prasasti tertua di dunia'; itu klaim yang berlebihan."
+    ]
+  },
+
+  // Soal 30 — ans: 2 (C)
+  {
+    q: "Penyebab UTAMA mundurnya pengaruh Kerajaan Sriwijaya pada abad ke-11 M adalah...",
+    opts: [
+      "Letusan gunung berapi yang menghancurkan ibu kota Sriwijaya di Palembang",
+      "Sriwijaya dikalahkan oleh Kerajaan Majapahit dalam Ekspedisi Pamalayu",
+      "Serangan Kerajaan Chola dari India Selatan yang menghancurkan pusat perdagangan Sriwijaya dan melemahkan kontrol atas Selat Malaka",
+      "Perubahan jalur perdagangan internasional yang menjauhi Selat Malaka",
+      "Pemberontakan kaum pedagang lokal yang tidak puas dengan pajak tinggi Sriwijaya"
+    ],
+    ans: 2,
+    exp: [
+      "Tidak ada bukti sejarah tentang letusan gunung berapi yang menghancurkan Sriwijaya.",
+      "Ekspedisi Pamalayu (1275 M) dilakukan oleh Singhasari, bukan Majapahit; dan waktunya jauh setelah serangan Chola (1025 M).",
+      "BENAR. Pada 1025 M, Raja Rajendra Chola I dari Kerajaan Chola (Tamil Nadu, India Selatan) melancarkan serangan besar ke Sriwijaya, menghancurkan beberapa kota pelabuhan, dan menawan raja. Ini melemahkan kontrol Sriwijaya atas Selat Malaka secara permanen dan membuka jalan bagi kekuatan baru.",
+      "Selat Malaka tetap menjadi jalur utama perdagangan Asia; tidak ada perubahan jalur besar pada masa itu.",
+      "Tidak ada bukti sejarah yang kuat tentang pemberontakan pedagang lokal sebagai penyebab utama."
+    ]
+  },
+
+  // Soal 31 — ans: 1 (B)
+  {
+    q: "Kerajaan Majapahit mencapai puncak kejayaan di bawah pemerintahan...",
+    opts: [
+      "Raja Kertanegara, karena dialah pendiri yang memperluas wilayah hingga Nusantara",
+      "Hayam Wuruk dengan Mahapatih Gajah Mada, ketika Sumpah Palapa mendorong penyatuan Nusantara",
+      "Raden Wijaya, karena dialah raja pertama yang mendirikan Majapahit setelah mengalahkan pasukan Mongol",
+      "Tribhuwana Tunggadewi, karena di eranyalah armada Majapahit paling kuat di Asia Tenggara",
+      "Wikramawardhana, karena ia berhasil memperluas wilayah sampai ke Semenanjung Melayu"
+    ],
+    ans: 1,
+    exp: [
+      "Kertanegara adalah raja Singhasari, bukan Majapahit; ia terbunuh sebelum Majapahit berdiri.",
+      "BENAR. Masa keemasan Majapahit adalah era Hayam Wuruk (1350–1389 M) dengan Mahapatih Gajah Mada. Sumpah Palapa Gajah Mada mendorong penyatuan Nusantara; Majapahit berkuasa atas wilayah yang kini mencakup Indonesia, Malaysia, Brunei, hingga sebagian Filipina. Tercatat dalam Kakawin Nagarakretagama oleh Mpu Prapanca.",
+      "Raden Wijaya adalah pendiri Majapahit (1293 M), bukan masa puncak kejayaannya.",
+      "Tribhuwana Tunggadewi (1328–1350 M) adalah ibu Hayam Wuruk; di eranyalah Gajah Mada diangkat jadi Mahapatih.",
+      "Wikramawardhana (1389–1429 M) justru memerintah pasca-wafatnya Gajah Mada dan Hayam Wuruk; era ini mulai menunjukkan tanda-tanda kemunduran."
+    ]
+  },
+
+  // Soal 32 — ans: 4 (E)
+  {
+    q: "Nama lain Selat Malaka yang sering disebut dalam sumber-sumber sejarah kuno sebagai urat nadi perdagangan internasional Asia adalah...",
+    opts: [
+      "Selat Sunda, karena menghubungkan Sumatera dan Jawa secara strategis",
+      "Selat Lombok, karena menjadi alternatif jalur perdagangan ke kepulauan Nusantara",
+      "Selat Bangka, karena berada di dekat Palembang pusat Kerajaan Sriwijaya",
+      "Selat Karimata, karena menjadi jalur utama antara Laut Jawa dan Laut Cina Selatan",
+      "Bukan soal nama lain; Selat Malaka memang menjadi titik paling strategis karena menghubungkan Samudra Hindia dengan Laut Cina Selatan, wajib dilalui perdagangan antara India/Arab dengan Cina"
+    ],
+    ans: 4,
+    exp: [
+      "Selat Sunda adalah selat terpisah yang menghubungkan Sumatera-Jawa; berbeda dari Selat Malaka.",
+      "Selat Lombok berada di Nusa Tenggara; tidak ada kaitan langsung dengan perdagangan Arab-Cina.",
+      "Selat Bangka berada di Sumatera Selatan dekat Bangka; berbeda dari Selat Malaka.",
+      "Selat Karimata menghubungkan Kalimantan-Sumatera; berbeda dari Selat Malaka.",
+      "BENAR. Selat Malaka (antara Semenanjung Melayu dan Sumatera) adalah 'urat nadi' perdagangan Asia karena SATU-SATUNYA jalur efisien menghubungkan Samudra Hindia (India, Arab, Afrika) dengan Laut Cina Selatan (Cina, Jepang). Siapa yang menguasai Selat Malaka, menguasai perdagangan Asia."
+    ]
+  },
+
+  // Soal 33 — ans: 0 (A)
+  {
+    q: "Candi Borobudur dibangun pada masa Dinasti Syailendra sebagai...",
+    opts: [
+      "Monumen Buddha Mahayana terbesar di dunia yang menggambarkan kosmologi dan jalan menuju pencerahan (nirwana)",
+      "Makam Raja Samaratungga dan keluarga dinasti Syailendra sebagai penghormatan akhir",
+      "Benteng pertahanan yang disamarkan sebagai candi untuk melindungi kerajaan dari serangan",
+      "Pusat pendidikan agama Buddha (vihara) tempat para biksu belajar dan bermeditasi",
+      "Simbol kekuatan militer Dinasti Syailendra yang mengklaim supremasi atas Jawa"
+    ],
+    ans: 0,
+    exp: [
+      "BENAR. Borobudur (dibangun ±800 M) adalah mandala Buddha raksasa: 3 zona merepresentasikan Kamadhatu (dunia hasrat), Rupadhatu (dunia form), Arupadhatu (dunia nirwana). Relief-reliefnya menggambarkan kisah Jataka dan ajaran Mahayana. Peziarah mendaki dari bawah ke atas sebagai perjalanan menuju pencerahan.",
+      "Borobudur bukan makam; fungsinya adalah tempat ziarah dan meditasi, bukan pemakaman.",
+      "Borobudur sama sekali tidak dirancang sebagai benteng; arsitekturnya murni religius.",
+      "Meski ada fungsi ibadah, Borobudur bukan vihara tempat biksu tinggal; itu berbeda secara arsitektur.",
+      "Simbolisme Borobudur bersifat kosmologi-spiritual, bukan demonstrasi kekuatan militer."
+    ]
+  },
+
+  // Soal 34 — ans: 3 (D)
+  {
+    q: "Konsep 'Nusantara' yang dikenal saat ini sesungguhnya berasal dari...",
+    opts: [
+      "Prasasti Kedukan Bukit yang menyebut wilayah kekuasaan Sriwijaya",
+      "Ajaran Weda yang dibawa para Brahmana India ke kepulauan Asia Tenggara",
+      "Istilah dalam Perjanjian Giyanti 1755 yang membagi Kerajaan Mataram menjadi dua",
+      "Sumpah Palapa Gajah Mada dari Kakawin Nagarakretagama (1365 M) yang menyebutkan wilayah-wilayah yang harus dipersatukan di bawah Majapahit",
+      "Buku Thomas Raffles 'The History of Java' yang mendeskripsikan kepulauan Indonesia"
+    ],
+    ans: 3,
+    exp: [
+      "Prasasti Kedukan Bukit menyebut kejayaan Sriwijaya, bukan terminologi 'Nusantara'.",
+      "Weda adalah kitab suci Hindu dari India; bukan sumber terminologi geografis Nusantara.",
+      "Perjanjian Giyanti membagi Mataram menjadi Yogyakarta dan Surakarta; tidak ada kaitan dengan 'Nusantara'.",
+      "BENAR. Istilah 'Nusantara' muncul dalam Sumpah Palapa Gajah Mada yang tercatat dalam Kakawin Nagarakretagama karya Mpu Prapanca (1365 M): 'Lamun huwus kalah Nusantara isun amukti palapa'. Kata 'Nusantara' berarti 'pulau-pulau lain di luar Jawa' dalam konteks Majapahit.",
+      "Raffles menulis tentang Jawa dalam bahasa Inggris; tidak menggunakan atau memopulerkan istilah 'Nusantara'."
+    ]
+  },
+
+  // Soal 35 — ans: 2 (C)
+  {
+    q: "Perbedaan antara Candi Hindu dan Candi Buddha di Indonesia yang PALING tepat secara fungsi dan simbol adalah...",
+    opts: [
+      "Candi Hindu selalu lebih besar dari Candi Buddha karena agama Hindu lebih berkembang",
+      "Candi Buddha berbentuk persegi sedangkan Candi Hindu selalu berbentuk bulat",
+      "Candi Hindu sering dihiasi relief dewa-dewa seperti Siwa/Wisnu dan digunakan untuk pemujaan raja sebagai titisan dewa, sedangkan Candi Buddha sering menampilkan stupa dan relief kisah kehidupan Buddha",
+      "Candi Hindu dibangun di puncak bukit sedangkan Candi Buddha selalu di tepi sungai atau laut",
+      "Candi Buddha dibangun dari bata merah sedangkan Candi Hindu dari batu andesit"
+    ],
+    ans: 2,
+    exp: [
+      "Ukuran candi tidak ditentukan agamanya; ada candi Buddha yang sangat besar (Borobudur) dan Hindu yang kecil.",
+      "Bentuk candi tidak sesederhana itu; ada variasi besar dalam arsitektur keduanya.",
+      "BENAR. Candi Hindu: menampilkan arca dewa Hindu (Trimurti: Brahma-Wisnu-Siwa), lingga-yoni, dan sering merupakan pendarmaan raja sebagai dewa. Contoh: Prambanan (Trimurti). Candi Buddha: menampilkan stupa, arca Buddha dalam mudra tertentu, dan relief kisah Jataka/Jalan Tengah. Contoh: Borobudur.",
+      "Lokasi candi bergantung pada banyak faktor; tidak ada aturan mutlak seperti ini.",
+      "Material bangunan bergantung pada ketersediaan lokal dan periode pembangunan; bukan penentu agamanya."
+    ]
+  },
+
+  // ══ TOPIK 6: Kemunduran & Keruntuhan Kerajaan (soal 36-40) ══
+
+  // Soal 36 — ans: 4 (E)
+  {
+    q: "Faktor INTERNAL yang paling sering menyebabkan keruntuhan kerajaan-kerajaan Hindu-Buddha di Nusantara adalah...",
+    opts: [
+      "Serangan militer dari kerajaan-kerajaan Islam di Timur Tengah yang ingin menyebarkan Islam",
+      "Bencana alam seperti letusan gunung berapi dan tsunami yang menghancurkan pusat kerajaan",
+      "Monopoli perdagangan oleh pedagang asing yang menguras kekayaan kerajaan",
+      "Pengaruh kolonialisme Eropa yang mulai masuk sejak abad ke-14 dan melemahkan kerajaan lokal",
+      "Konflik perebutan takhta antar keluarga kerajaan dan lemahnya kaderisasi pemimpin yang cakap"
+    ],
+    ans: 4,
+    exp: [
+      "Kerajaan Islam di Timur Tengah tidak menyerang Nusantara secara militer; Islam masuk melalui perdagangan dan dakwah damai.",
+      "Meski bencana alam bisa berperan (misalnya letusan Merapi terhadap Mataram Kuno), ini bukan faktor PALING SERING untuk kerajaan secara umum.",
+      "Monopoli pedagang asing adalah faktor eksternal, bukan internal; dan dampaknya tidak selalu menyebabkan keruntuhan langsung.",
+      "Portugis baru tiba di Nusantara tahun 1511 (Malaka); kerajaan-kerajaan Hindu-Buddha sudah mulai runtuh sebelum itu.",
+      "BENAR. Faktor internal terpenting keruntuhan kerajaan Hindu-Buddha: (1) Perang saudara perebutan takhta (Paregreg di Majapahit); (2) Tidak ada sistem suksesi yang jelas; (3) Pemimpin lemah setelah raja kuat wafat. Ini berlaku untuk hampir semua kerajaan besar: Sriwijaya, Singhasari, Majapahit."
+    ]
+  },
+
+  // Soal 37 — ans: 0 (A)
+  {
+    q: "Perang Paregreg yang menjadi faktor utama kemunduran Majapahit adalah perang saudara antara...",
+    opts: [
+      "Wikramawardhana (barat) melawan Wirabhumi (timur), memperebutkan takhta setelah wafatnya Hayam Wuruk",
+      "Gajah Mada melawan Hayam Wuruk karena perselisihan tentang kebijakan perluasan wilayah",
+      "Majapahit dengan Kerajaan Demak yang ingin mengambil alih kekuasaan di Jawa",
+      "Singhasari melawan Kediri yang berujung pada berdirinya Kerajaan Majapahit",
+      "Majapahit dengan Sriwijaya yang memperebutkan kontrol atas Selat Malaka"
+    ],
+    ans: 0,
+    exp: [
+      "BENAR. Perang Paregreg (1405–1406 M) adalah perang saudara antara Wikramawardhana (pusat/barat, menantu Hayam Wuruk) dengan Wirabhumi (putra Hayam Wuruk dari selir, berkuasa di Jawa Timur/Blambangan). Wikramawardhana menang, tetapi perang ini menguras energi dan sumber daya Majapahit secara dahsyat.",
+      "Gajah Mada adalah Mahapatih yang loyal kepada Hayam Wuruk; tidak ada perang saudara di antara mereka.",
+      "Demak baru mendapat pengaruh besar setelah Majapahit melemah; bukan penyebab Paregreg.",
+      "Perang Singhasari-Kediri terjadi sebelum Majapahit berdiri; berbeda konteks historisnya.",
+      "Sriwijaya sudah sangat lemah pada abad ke-14; tidak ada konflik besar Majapahit-Sriwijaya dalam konteks ini."
+    ]
+  },
+
+  // Soal 38 — ans: 2 (C)
+  {
+    q: "Makam Troloyo yang berada di wilayah bekas ibu kota Majapahit menjadi bukti penting karena menunjukkan...",
+    opts: [
+      "Bahwa Majapahit adalah kerajaan Islam yang kemudian beralih ke Hindu-Buddha",
+      "Bahwa para pedagang Arab berhasil menaklukkan Majapahit secara militer",
+      "Proses transisi keagamaan dari Hindu-Buddha ke Islam yang terjadi di kalangan bangsawan dan masyarakat Majapahit sebelum kerajaan runtuh",
+      "Bahwa raja-raja Majapahit adalah Muslim yang menyembunyikan identitas keislamannya",
+      "Bahwa Majapahit dan Islam tidak pernah berinteraksi dan selalu berkonflik"
+    ],
+    ans: 2,
+    exp: [
+      "Majapahit adalah kerajaan Hindu-Buddha; tidak pernah beralih menjadi kerajaan Islam.",
+      "Tidak ada bukti penaklukkan militer Arab atas Majapahit.",
+      "BENAR. Makam Troloyo (Mojokerto) berisi makam-makam beraksara Arab tertanggal abad ke-14 M di jantung wilayah Majapahit. Ini membuktikan bahwa ada Muslim (kemungkinan bangsawan, pedagang, atau abdi kerajaan) yang hidup di dalam kerajaan Hindu-Buddha — mencerminkan proses islamisasi yang damai dan bertahap.",
+      "Tidak ada bukti raja-raja Majapahit memeluk Islam secara rahasia.",
+      "Keberadaan Makam Troloyo justru membuktikan sebaliknya: ada interaksi dan koeksistensi antara tradisi Hindu-Buddha dan Islam di Majapahit."
+    ]
+  },
+
+  // Soal 39 — ans: 1 (B)
+  {
+    q: "Faktor EKSTERNAL yang berkontribusi pada runtuhnya kerajaan-kerajaan Hindu-Buddha di pesisir Nusantara adalah...",
+    opts: [
+      "Melemahnya armada militer akibat perang saudara berkepanjangan di kerajaan-kerajaan tersebut",
+      "Meluasnya jaringan perdagangan dan pengaruh Islam di pelabuhan-pelabuhan pesisir yang menggeser dominasi kerajaan Hindu-Buddha",
+      "Hilangnya kepercayaan rakyat akibat Raja yang sering kalah dalam kompetisi ritual keagamaan",
+      "Habisnya sumber daya alam akibat eksploitasi berlebihan untuk membangun candi-candi besar",
+      "Gempa bumi dahsyat yang mengubah garis pantai dan merusak pelabuhan-pelabuhan utama"
+    ],
+    ans: 1,
+    exp: [
+      "Ini faktor INTERNAL (perang saudara), bukan eksternal.",
+      "BENAR. Islamisasi pesisir adalah faktor eksternal krusial: pedagang Muslim Arab, India (Gujarat), dan Cina membawa Islam ke pelabuhan Nusantara. Bandar-bandar pesisir yang islami (Demak, Gresik, Tuban) semakin kuat secara ekonomi dan akhirnya politik, menggeser dominasi kerajaan Hindu-Buddha pedalaman.",
+      "Kompetisi ritual keagamaan bukan faktor historis yang terdokumentasi dengan baik.",
+      "Tidak ada bukti bahwa eksploitasi sumber daya untuk candi menjadi faktor utama keruntuhan kerajaan.",
+      "Tidak ada bukti gempa bumi dahsyat sebagai penyebab sistematis keruntuhan kerajaan Hindu-Buddha."
+    ]
+  },
+
+  // Soal 40 — ans: 3 (D)
+  {
+    q: "Setelah runtuhnya Kerajaan Majapahit, pusat peradaban dan kekuasaan di Pulau Jawa beralih ke...",
+    opts: [
+      "Kerajaan Pajajaran di Jawa Barat yang berhasil memperluas pengaruhnya ke Jawa Tengah",
+      "Kerajaan Blambangan di ujung timur Jawa yang menjadi benteng terakhir tradisi Hindu",
+      "Kerajaan Mataram Islam yang langsung mengambil alih seluruh wilayah Majapahit",
+      "Kesultanan Demak sebagai kerajaan Islam pertama di Jawa yang kemudian mendominasi Jawa bagian tengah dan timur",
+      "Kerajaan Banten yang menjadi pusat perdagangan dan kekuatan Islam di Jawa"
+    ],
+    ans: 3,
+    exp: [
+      "Pajajaran (Sunda) di Jawa Barat mempertahankan tradisi Hindu-Sunda; tidak memperluas pengaruh ke Jawa Tengah secara signifikan.",
+      "Blambangan memang menjadi 'kantong' Hindu terakhir di Jawa Timur, tetapi tidak menjadi pusat dominan baru.",
+      "Mataram Islam baru berkembang besar pada abad ke-16-17 M; bukan pengambil alih langsung Majapahit.",
+      "BENAR. Kesultanan Demak (berdiri ±1475-1500 M, di Jawa Tengah) adalah kerajaan Islam pertama dan terkuat di Jawa pasca-Majapahit. Di bawah Raden Patah dan kemudian Sultan Trenggana, Demak menguasai sebagian besar Jawa Tengah-Timur dan menjadi pusat islamisasi Jawa.",
+      "Banten berkembang sebagai kekuatan Islam di Jawa Barat-Sunda; pengaruhnya berbeda wilayah dari Demak."
+    ]
+  }
+
+];
+
+// ─── State ───
+let answered = {};
+let submitted = false;
+const TOTAL = questions.length;
+
+// ─── Build Quiz ───
+function buildQuiz() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+  answered = {};
+  submitted = false;
+  updateScoreStrip();
+  updateProgress();
+
+  const letters = ['A','B','C','D','E'];
+  let topicIdx = 0;
+
+  questions.forEach((q, qi) => {
+    while (topicIdx < topics.length - 1 && qi >= topics[topicIdx + 1].startAt) topicIdx++;
+    if (qi === topics[topicIdx].startAt) {
+      const div = document.createElement('div');
+      div.className = 'topic-divider';
+      div.innerHTML = `<hr><span class="topic-label">${topics[topicIdx].label}</span><hr>`;
+      container.appendChild(div);
+    }
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `qcard-${qi}`;
+
+    const optsHTML = q.opts.map((opt, oi) =>
+      `<div class="opt" id="opt-${qi}-${oi}" onclick="chooseAnswer(${qi},${oi})">
+        <span class="opt-letter">${letters[oi]}</span>
+        <span>${opt}</span>
+      </div>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="q-meta">
+        <span class="q-num">Soal ${qi + 1}</span>
+        <span class="q-badge" id="badge-${qi}"></span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">${optsHTML}</div>
+      <div class="explanation" id="exp-${qi}"></div>
+    `;
+    container.appendChild(card);
+  });
+
+  document.getElementById('result-panel').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function chooseAnswer(qi, oi) {
+  if (submitted || answered[qi] !== undefined) return;
+  answered[qi] = oi;
+  const q = questions[qi];
+  const isCorrect = oi === q.ans;
+  const letters = ['A','B','C','D','E'];
+
+  if (isCorrect) playCorrectSound();
+  else playWrongSound();
+
+  const card = document.getElementById(`qcard-${qi}`);
+  card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+
+  q.opts.forEach((_, i) => {
+    const el = document.getElementById(`opt-${qi}-${i}`);
+    el.classList.add('disabled');
+    if (i === q.ans) el.classList.add('correct');
+    else if (i === oi && !isCorrect) el.classList.add('wrong');
+    else el.classList.add('neutral');
+  });
+
+  const badge = document.getElementById(`badge-${qi}`);
+  badge.textContent = isCorrect ? '✓ Benar' : '✗ Salah';
+  badge.className = `q-badge ${isCorrect ? 'badge-correct' : 'badge-wrong'}`;
+
+  showExplanation(qi, isCorrect, oi);
+  updateScoreStrip();
+  updateProgress();
+
+  setTimeout(() => {
+    const next = document.getElementById(`qcard-${qi + 1}`);
+    if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 600);
+
+  if (Object.keys(answered).length === TOTAL) showResult();
+}
+
+function showExplanation(qi, isCorrect, chosen) {
+  const q = questions[qi];
+  const el = document.getElementById(`exp-${qi}`);
+  const letters = ['A','B','C','D','E'];
+  const headerCls = isCorrect ? 'exp-correct-h' : 'exp-wrong-h';
+  const headerText = isCorrect
+    ? `✓ Jawaban kamu BENAR! Simak penjelasan tiap pilihan:`
+    : `✗ Salah. Jawaban benar: ${letters[q.ans]}. Simak penjelasannya:`;
+
+  const expOpts = q.opts.map((opt, i) => {
+    const cls = i === q.ans ? 'exp-opt-correct' : 'exp-opt-wrong';
+    return `<div class="exp-opt ${cls}"><strong>${letters[i]}. ${opt}</strong><br>${q.exp[i]}</div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="exp-header ${headerCls}">${headerText}</div>
+    <div class="exp-body">${expOpts}</div>
+  `;
+  el.style.display = 'block';
+}
+
+function updateScoreStrip() {
+  const total = Object.keys(answered).length;
+  const benar = Object.entries(answered).filter(([qi, oi]) => questions[qi].ans === parseInt(oi)).length;
+  const salah = total - benar;
+  document.getElementById('cnt-benar').textContent = `Benar: ${benar}`;
+  document.getElementById('cnt-salah').textContent = `Salah: ${salah}`;
+  document.getElementById('cnt-total').textContent = `Dijawab: ${total}/${TOTAL}`;
+}
+
+function updateProgress() {
+  const pct = (Object.keys(answered).length / TOTAL) * 100;
+  document.getElementById('prog-bar').style.width = pct + '%';
+}
+
+function showResult() {
+  const benar = Object.entries(answered).filter(([qi, oi]) => questions[qi].ans === parseInt(oi)).length;
+  const nilai = Math.round((benar / TOTAL) * 100);
+  const panel = document.getElementById('result-panel');
+
+  let grade, gradeClass, desc;
+  if (nilai >= 90) {
+    grade = 'A – Istimewa 🏆'; gradeClass = 'grade-A';
+    desc = 'Luar biasa! Pemahaman sejarahmu sangat mendalam. Kamu siap menghadapi PSAT!';
+  } else if (nilai >= 75) {
+    grade = 'B – Baik 👍'; gradeClass = 'grade-B';
+    desc = 'Bagus! Ulangi beberapa topik yang masih ragu, terutama teori masuknya Hindu-Buddha.';
+  } else if (nilai >= 60) {
+    grade = 'C – Cukup 📚'; gradeClass = 'grade-C';
+    desc = 'Lumayan! Baca ulang materi praaksara dan kerajaan Hindu-Buddha secara lebih detail.';
+  } else {
+    grade = 'D – Perlu Belajar Lagi 💪'; gradeClass = 'grade-D';
+    desc = 'Semangat! Mulai dari metode penelitian sejarah dan asal-usul nenek moyang. Pelajari perlahan.';
+  }
+
+  document.getElementById('big-score').textContent = nilai;
+  document.getElementById('big-score').className = `big-score ${gradeClass}`;
+  document.getElementById('grade-label').textContent = grade;
+  document.getElementById('grade-label').className = gradeClass;
+  document.getElementById('result-desc').innerHTML =
+    `Kamu menjawab <strong>${benar} benar</strong> dari ${TOTAL} soal.<br>${desc}`;
+
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function retryQuiz() { buildQuiz(); }
+
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('top-btn');
+  btn.classList.toggle('show', window.scrollY > 400);
+});
+
+buildQuiz();
+</script>
+</body>
+</html>
